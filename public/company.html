@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch Models</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 id="company-name">Company Watches</h1>
+    <div id="watches-list" class="watches-container"></div>
+    <button onclick="goBack()">Back to Companies</button>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+
+    async function loadWatches() {
+      const params = new URLSearchParams(window.location.search);
+      const companyId = params.get('id');
+      const companyName = params.get('name');
+      if (!companyId) {
+        alert('Invalid company');
+        goBack();
+        return;
+      }
+
+      document.getElementById('company-name').textContent = companyName + ' Watches';
+
+      const res = await fetch(`/api/watches/${companyId}`);
+      const watches = await res.json();
+
+      const container = document.getElementById('watches-list');
+      container.innerHTML = '';
+
+      watches.forEach(watch => {
+        const div = document.createElement('div');
+        div.className = 'watch-card';
+        div.innerHTML = `
+          <h3>${watch.model}</h3>
+          <p>Price: ${watch.price}</p>
+          <button onclick="orderWatch('${companyName}', '${watch.model}')">Order</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function orderWatch(company, model) {
+      alert(`Order placed for ${model} by ${company}!`);
+    }
+
+    loadWatches();
+  </script>
+</body>
+</html>

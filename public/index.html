@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="/home">Home</a></li>
+      <li><a href="/contact">Contact Us</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Watch Store</h1>
+
+    <input type="text" id="search" placeholder="Search for a watch company..." />
+
+    <div class="buttons-container" id="buttons-container">
+      <button onclick="location.href='/company/rolex'">Rolex</button>
+      <button onclick="location.href='/company/omega'">Omega</button>
+      <button onclick="location.href='/company/tagheuer'">Tag Heuer</button>
+      <button onclick="location.href='/company/casio'">Casio</button>
+      <button onclick="location.href='/company/seiko'">Seiko</button>
+      <button onclick="location.href='/company/breitling'">Breitling</button>
+      <button onclick="location.href='/company/panerai'">Panerai</button>
+      <button onclick="location.href='/company/hublot'">Hublot</button>
+      <button onclick="location.href='/company/audemars'">Audemars Piguet</button>
+      <button onclick="location.href='/company/cartier'">Cartier</button>
+      <button onclick="location.href='/company/tudor'">Tudor</button>
+      <button onclick="location.href='/company/longines'">Longines</button>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const buttonsContainer = document.getElementById('buttons-container');
+    const buttons = buttonsContainer.querySelectorAll('button');
+
+    searchInput.addEventListener('input', () => {
+      const filter = searchInput.value.toLowerCase();
+      buttons.forEach(button => {
+        const companyName = button.textContent.toLowerCase();
+        if (companyName.includes(filter)) {
+          button.style.display = 'inline-block';
+        } else {
+          button.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
